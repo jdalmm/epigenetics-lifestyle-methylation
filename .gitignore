@@ -1,19 +1,29 @@
-# Ignorar tudo
+# Ignore everything by default (whitelist approach)
 *
 
-# Excepto as pastas do projecto
-!data/
-!data/**
-!notebooks/
-!notebooks/**
-!references/
-!references/**
-!figures/
-!figures/**
-!paper/
-!paper/**
+# Tracked files and folders
+!.gitignore
 !README.md
 !LICENSE
-!.gitignore
-!Guia_Ferramentas_Projecto.docx
-!Projecto_Epigenetica_Roadmap.docx
+!CITATION.cff
+!requirements.txt
+!data/
+!data/**
+!docs/
+!docs/**
+!notebooks/
+!notebooks/**
+!figures/
+!figures/**
+!tables/
+!tables/**
+!paper/
+!paper/**
+!references/
+!references/**
+
+# Re-ignore inside tracked folders (must come AFTER the whitelist)
+references/**/*.pdf
+notebooks/.ipynb_checkpoints/
+**/__pycache__/
+*.pyc
