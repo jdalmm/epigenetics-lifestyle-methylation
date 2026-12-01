@@ -13,10 +13,10 @@ Do different research groups agree when measuring methylation at the same
 neuroplasticity genes under the same type of lifestyle intervention? And does 
 the tissue type analysed (blood, saliva, brain) moderate the results?
 
-This systematic analysis addresses a gap in the literature: no publicly 
-available curated dataset compares directional consistency of epigenetic 
-effects across stress and exercise interventions and tissue sources for 
-these three genes.
+This systematic analysis addresses a possible gap in the literature: to the 
+author's knowledge, no publicly available curated dataset compares 
+directional consistency of epigenetic effects across stress and exercise 
+interventions and tissue sources for these three genes.
 
 ---
 
@@ -32,8 +32,8 @@ these three genes.
 
 ## Interventions Analysed
 
-- **Chronic stress & trauma** — including early-life adversity and PTSD-related studies
-- **Physical exercise** — aerobic training and acute exercise protocols
+- **Stress & trauma** — early-life adversity, PTSD-related, and prenatal or intergenerational exposure studies; a few designs (one acute laboratory stressor, one psychotherapy treatment-response study) are kept in the dataset but analysed separately
+- **Physical exercise** — supervised training interventions (3 studies) and habitual-exercise comparisons (2 cross-sectional studies)
 
 > **Scope note — why diet was excluded:** Diet and nutrition were considered 
 > during protocol design but dropped from the final scope. Dietary exposures 
@@ -49,22 +49,23 @@ these three genes.
 
 ## Methodology
 
-1. Systematic literature search on PubMed using predefined search terms
-2. Study inclusion/exclusion based on PRISMA-inspired protocol
-3. Data extraction into a structured CSV dataset (14 variables per study)
-4. Computational analysis in Python — directional consistency, tissue effects, 
-   methodological quality
-5. Target output: peer-reviewed publication + bioRxiv preprint
+1. Systematic literature search on PubMed (Google Scholar as a complement) using predefined search terms
+2. Study inclusion/exclusion based on a PRISMA-inspired protocol
+3. Data extraction into a structured CSV dataset (16 variables per row: 14 extracted from the papers, plus `paper_n_total_associations` and `effect_direction`)
+4. Computational analysis in Python (in progress) — synthesis without meta-analysis: the unit of analysis is the study, and each study is classified by whether its direction of effect matches the literature-based expectation for that gene and intervention; sensitivity analyses and descriptive tissue and sample-size summaries follow. No pooled effect size is estimated.
+5. Target output: bioRxiv preprint, then journal submission
 
 ---
 
 ## Repository Structure
 ```
 /data          → curated dataset (CSV) — studies extracted from literature
+/docs          → analysis protocol, search log, changelog and data dictionary
 /notebooks     → Python analysis pipeline (Jupyter Notebooks)
 /figures       → publication-quality visualisations
+/tables        → tables exported by the notebooks
 /paper         → manuscript drafts
-/references    → key papers and annotation notes
+/references    → reference list with DOIs (paper PDFs are not tracked, for copyright reasons)
 ```
 
 ---
@@ -74,20 +75,21 @@ these three genes.
 | Phase | Description | Status |
 |-------|-------------|--------|
 | Phase 1 | Scientific foundations & literature review | ✅ Complete |
-| Phase 2 | Systematic data collection | ✅ Complete — 30 studies |
+| Phase 2 | Systematic data collection | ✅ Complete — 30 studies, 96 rows (dataset v3.1) |
 | Phase 3 | Computational analysis | 🟡 In progress |
 | Phase 4 | Writing & publication | ⬜ Upcoming |
 
-**Dataset at a glance** (30 unique studies, 63 stratified entries):
+**Dataset at a glance** (30 unique studies, 96 rows; one row per gene × region × tissue × stratum as reported by each study):
 
-| Gene | Entries | | Intervention | Entries |
-|------|---------|---|---------------|---------|
-| BDNF | 24 | | Stress / trauma | 44 |
-| FKBP5 | 23 | | Exercise | 19 |
-| NR3C1 | 16 | | | |
+| Gene | Rows | Studies | | Intervention | Rows | Studies |
+|------|------|---------|---|---------------|------|---------|
+| BDNF | 56 | 12 | | Stress / trauma | 77 | 26 |
+| FKBP5 | 23 | 14 | | Exercise | 19 | 5 |
+| NR3C1 | 17 | 13 | | | | |
 
-Tissue sources: blood (39), saliva (10), other (10), placental tissue (2), 
-buccal (1), brain (1).
+Studies can cover more than one gene, so the gene study counts add up to more than 30.
+
+Tissue sources (rows): blood (59), other (26: placenta, adipose tissue, buccal cells), saliva (10), brain (1).
 
 ---
 
@@ -105,6 +107,3 @@ buccal (1), brain (1).
 João Duarte · Biology Student · ISA-ULisboa  
 duartejoao381@gmail.com
 https://www.linkedin.com/in/jo%C3%A3o-duarte-3b0ab3194/
-
-```
-study_id,gene,cpg_region,intervention_type,intervention_detail,tissue,cell_type,sample_size_n,direction,effect_size,p_value,method,quality_notes,doi
